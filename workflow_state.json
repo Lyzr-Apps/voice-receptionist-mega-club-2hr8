@@ -1,0 +1,43 @@
+{
+  "agents": [
+    {
+      "agent_id": "699c670b76936a48c5f9c59f",
+      "name": "Voice Receptionist Agent",
+      "type": "voice",
+      "description": "Friendly voice AI receptionist that answers inbound calls, greets callers warmly, answers business FAQs from knowledge base, captures caller messages (name, reason, callback number), and provides routing guidance — all via natural voice conversation",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "has_knowledge_base": true,
+      "has_voice_config": true,
+      "voice_config": {
+        "provider": "openai",
+        "model": "gpt-4o-mini-realtime-preview",
+        "input_audio_format": "pcm16",
+        "output_audio_format": "pcm16",
+        "temperature": 0.5
+      }
+    }
+  ],
+  "knowledge_bases": [
+    {
+      "rag_id": "699c66f0b45a5c2df18d3dd2",
+      "rag_name": "voicereceptionistkb6dcu",
+      "display_name": "VoiceReceptionist KB",
+      "description": "Knowledge base containing business information, FAQs, services offered, team directory, operating hours, and location details for the Voice Receptionist Agent",
+      "linked_agent_id": "699c670b76936a48c5f9c59f"
+    }
+  ],
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "Inbound Voice Call", "nodeCategory": "input"},
+      {"id": "voice_receptionist_agent", "type": "Agent", "label": "Voice Receptionist Agent", "nodeCategory": "agent"},
+      {"id": "output_node", "type": "Output", "label": "Call Response", "nodeCategory": "end"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "voice_receptionist_agent"},
+      {"source": "voice_receptionist_agent", "target": "output_node"}
+    ]
+  }
+}

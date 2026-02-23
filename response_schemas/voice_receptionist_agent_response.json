@@ -1,0 +1,30 @@
+{
+  "agent_name": "Voice Receptionist Agent",
+  "agent_id": "699c670b76936a48c5f9c59f",
+  "description": "Friendly voice AI receptionist that answers inbound calls, greets callers warmly, answers business FAQs from knowledge base, captures caller messages (name, reason, callback number), and provides routing guidance \u2014 all via natural voice conversation",
+  "agent_type": "voice",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "message": "string",
+      "caller_name": "string",
+      "caller_phone": "string",
+      "call_reason": "string",
+      "call_status": "string",
+      "routing_department": "string",
+      "message_taken": "boolean"
+    }
+  },
+  "example_response": {
+    "result": {
+      "message": "The spoken response to the caller",
+      "caller_name": "Name of the caller if captured",
+      "caller_phone": "Callback number if captured",
+      "call_reason": "Reason for calling",
+      "call_status": "Status: answered, message_taken, transferred, unknown",
+      "routing_department": "Department to route the call to if applicable",
+      "message_taken": false
+    }
+  }
+}
